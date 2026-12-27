@@ -45,25 +45,22 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <math.h>
 #include "tinymaix/tinymaix.h"
 #include "tomato.h"
-#define IMG_WIDTH 128
-#define IMG_HEIGHT 128
+#define IMG_WIDTH 1024
+#define IMG_HEIGHT 1024
 #define IMG_CHANNELS 3
+#define NUM_CLASSES 7
 
 static const char *classes[] = {
-    "Bacterial Spot",
     "Early Blight",
-    "Late Blight",
-    "Leaf Mold",
-    "Septoria Leaf Spot",
-    "Spider Mites",
-    "Target Spot",
-    "Yellow Leaf Curl Virus",
-    "Mosaic Virus",
+    "Fosarium",
     "Healthy",
-    "Powdery Mildew"
+    "Late Blight",
+    "Leaf Curl",
+    "Tomato Mosaic",
+    "Tomato Septoria",
 };
 
-float probabilities[11];
+float probabilities[NUM_CLASSES];
 int best = 0;
 double max = 0;
 
@@ -202,11 +199,11 @@ int classify(gdImagePtr image)
     printf("w = %d\n", out.w);
     printf("c = %d\n", out.c);
 
-    float logits[11];
+    float logits[NUM_CLASSES];
 
     printf("\nRaw TinyMaix logits:\n");
 
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < NUM_CLASSES; i++) {
 
         logits[i] = out.dataf[i];
 
@@ -222,12 +219,12 @@ int classify(gdImagePtr image)
     softmax(
         logits,
         probabilities,
-        11
+        NUM_CLASSES
     );
 
     //Find the highest probalility
     best = 0;
-    for (int i = 1; i < 11; i++) {
+    for (int i = 1; i < NUM_CLASSES; i++) {
         if (probabilities[i] >
             probabilities[best]) {
             best = i;
@@ -256,7 +253,7 @@ int classify(gdImagePtr image)
     );
     //Print all probabilities.
     printf("\nAll probabilities:\n");
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < NUM_CLASSES; i++) {
         printf(
             "%2d %-25s %.9f (%.6f%%)\n",
             i,

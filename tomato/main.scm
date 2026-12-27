@@ -50,17 +50,13 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 (define tomato-classes
   '#(
-    "Bacterial Spot"
     "Early Blight"
-    "Late Blight"
-    "Leaf Mold"
-    "Septoria Leaf Spot"
-    "Spider Mites"
-    "Target Spot"
-    "Yellow Leaf Curl Virus"
-    "Mosaic Virus"
+    "Fosarium"
     "Healthy"
-    "Powdery Mildew"
+    "Late Blight"
+    "Leaf Curl"
+    "Tomato Mosaic"
+    "Tomato Septoria"
 ))
 
 (define lastmodtime 0.)
